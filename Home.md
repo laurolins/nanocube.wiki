@@ -53,7 +53,7 @@ declare such binning schema and k.
 
 So, let's see how to load a nanocube from the .csv file. We 
 first generate a general .dmp file (not ncserve compatible)
-with the [python script](csv2dmp.py "csv2dmp.py") below.
+with the [python script](wiki/csv2dmp.py "csv2dmp.py") below.
 
 ```python
 import time
