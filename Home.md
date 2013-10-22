@@ -1,7 +1,7 @@
 Note: Nanocubes only works on 64-bit architectures
 ==================================================
 
-Suppose we want to create a nanocube for the following table in csv format:
+Suppose we want to create a nanocube for the following [table in csv](example.csv "example.csv") format:
 
 <pre>
 latitude,longitude,time,device
@@ -23,7 +23,7 @@ the different regions and different times. We also want the user to
 filter these count report by device.
 
 To load this csv file into a nanocube we first need to convert it into
-a file that is compatible with the nanocube tool called ncdmp. We call
+a file that is compatible with the nanocube tool called `ncdmp`. We call
 these files "dump" files and they use the extension ".dmp".  A dump
 file has always a text header followed by the end-of-header marker
 (i.e. two line feeds: 0x0a, 0x0a) followed by data records.  When we
@@ -40,20 +40,20 @@ into one that is compatible with a nanocube. So the more common
 way of starting a nanocube takes the general form of:
 
 <pre>
-cat datafile.dmp | ncdmp <config parameters> | ncserve
+cat datafile.dmp | ncdmp (config parameters) | ncserve
 </pre>
 
-In the ncdmp command above is where we commit to the final aspect of
+In the `ncdmp` command above is where we commit to the final aspect of
 the nanocube we want to build. For example, latitude and longitude
 floating-point values can be stored into a .dmp file, but are not
 ready to be streamed to a nanocube. We need to define a binning
 structure for space in, for example, the form of a k-levels
-quadtree. In the `<config parameters>` above is where we can
+quadtree. In the `(config parameters)` above is where we can
 declare such binning schema and k.
 
 So, let's see how to load a nanocube from the .csv file. We 
 first generate a general .dmp file (not ncserve compatible)
-with the python script below.
+with the [python script](csv2dmp.py "csv2dmp.py") below.
 
 ```python
 import time
