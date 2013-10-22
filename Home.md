@@ -1,7 +1,7 @@
 Note: Nanocubes only works on 64-bit architectures
 ==================================================
 
-Suppose we want to create a nanocube for the following [table in csv](example.csv "example.csv") format:
+Suppose we want to create a nanocube for the following [table in csv](wiki/example.csv "example.csv") format:
 
 <pre>
 latitude,longitude,time,device
