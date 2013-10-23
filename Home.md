@@ -150,4 +150,40 @@ and get a json answer
 ```
 
 The numbers 26, 22 and 2 are respectively the number of iphone,
-android and windows checkins.
+android and windows checkins. Note the `255+1` in the query is an ugly
+syntax for now, but the idea of this traversal rule is to indicate a
+dimension address plus a number of levels down we want. The symbol `@`
+indicates that we want to drilldown in that dimension (every result is
+going to have a `device` component in this case). The number 255 is
+the address of the root node of a flat categorical tree of 1-byte or
+`c1` dimension. If we had a `c2` dimension the root would be 65535. We
+can use the same syntax of `(address)+(offset)` to query a 256x256
+pixels tile for the whole world. Here is the query
+
+```
+http://localhost:29512/query/@device=0+8
+```
+
+and here is the json result
+
+```
+{ "levels":[ "pos" ], "root":{ "addr":"0", "children":[ { "addr":"200000130000002d", "value":1.000000 }, { "addr":"20000013e000004b", "value":1.000000 }, { "addr":"200000136000002d", "value":1.000000 }, { "addr":"200000144000004b", "value":1.000000 }, { "addr":"20000013e000004c", "value":1.000000 }, { "addr":"2000001600000026", "value":1.000000 }, { "addr":"2000001380000029", "value":2.000000 }, { "addr":"20000010a0000051", "value":1.000000 }, { "addr":"2000001280000036", "value":1.000000 }, { "addr":"20000012e000003c", "value":1.000000 }, { "addr":"20000012a0000032", "value":1.000000 }, { "addr":"20000013a0000037", "value":1.000000 }, { "addr":"20000012e0000031", "value":1.000000 }, { "addr":"200000132000003e", "value":1.000000 }, { "addr":"20000013e000003b", "value":1.000000 }, { "addr":"2000001440000034", "value":1.000000 }, { "addr":"20000014c0000031", "value":1.000000 }, { "addr":"200000144000002c", "value":1.000000 }, { "addr":"200000140000004d", "value":1.000000 }, { "addr":"200000142000003d", "value":1.000000 }, { "addr":"200000142000003e", "value":1.000000 }, { "addr":"200000148000003d", "value":1.000000 }, { "addr":"200000140000004a", "value":1.000000 }, { "addr":"2000001380000032", "value":1.000000 }, { "addr":"2000001200000036", "value":1.000000 }, { "addr":"200000140000004c", "value":1.000000 }, { "addr":"20000013a0000028", "value":1.000000 }, { "addr":"200000146000004f", "value":1.000000 }, { "addr":"20000014c0000056", "value":1.000000 }, { "addr":"2000001580000054", "value":1.000000 }, { "addr":"2000001540000040", "value":1.000000 }, { "addr":"20000014c000002d", "value":1.000000 }, { "addr":"2000001300000044", "value":1.000000 }, { "addr":"200000150000004b", "value":1.000000 }, { "addr":"2000001300000036", "value":1.000000 }, { "addr":"20000013a000003f", "value":1.000000 }, { "addr":"2000001460000036", "value":1.000000 }, { "addr":"20000013a0000043", "value":1.000000 }, { "addr":"2000001340000047", "value":1.000000 }, { "addr":"2000001180000050", "value":1.000000 }, { "addr":"200000130000002c", "value":1.000000 }, { "addr":"20000014c0000058", "value":2.000000 }, { "addr":"20000011c0000049", "value":1.000000 }, { "addr":"20000015c000003d", "value":1.000000 }, { "addr":"2000001520000028", "value":1.000000 }, { "addr":"20000015c0000031", "value":1.000000 }, { "addr":"200000136000002a", "value":1.000000 }, { "addr":"2000001180000039", "value":1.000000 } ] } }
+```
+
+The addresses are 64-bit numbers written in hex that can be decoded
+into a quadtree node address with the following code snippet
+
+```
+x     = address & 0x1FFFFFFF
+y     = (address >> 29) & 0x1FFFFFFF
+level = (address >> 58)
+```
+
+In other words the quadtrees are limited to 29 levels (which is enough
+for google maps like pan-and-zoom maps). The zero on `0+8` is the
+address of the root node in any quadtree `q1` ... `q29` dimension
+(note that it is different from the root of the categorical trees `c1`
+... `c8`).
+
+**Nanocube building times are much much faster if the records are
+  sorted in time.** I
