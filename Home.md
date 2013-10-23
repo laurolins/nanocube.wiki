@@ -35,7 +35,7 @@ cat datafile.dmp | ncserve
 Unfortunately not all .dmp files are ready to be streamed into a
 nanocube. Only a subset of the possible .dmp files are compatible with
 the nanocube startup program `ncserve`. The tool `ncdmp` is used to filter a general .dmp file
-into one that is compatible with a nanocube. So the more common
+into one that is compatible with `ncserve`. So the more common
 way of starting a nanocube takes the general form of:
 
 <pre>
