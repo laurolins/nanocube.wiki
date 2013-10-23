@@ -50,7 +50,7 @@ structure for space in, for example, the form of a k-levels
 quadtree. In the `(config parameters)` above is where we can
 declare such binning scheme and k.
 
-So, let's see how to load a nanocube from the .csv file. We 
+So, let's see how to load a nanocube from the .csv file above. We 
 first generate a general .dmp file (not ncserve compatible)
 with the [python script](wiki/csv2dmp.py "csv2dmp.py") below.
 
