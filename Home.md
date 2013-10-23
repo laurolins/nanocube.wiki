@@ -22,7 +22,7 @@ the different regions and different times. We also want the user to
 filter these count report by device.
 
 To load this csv file into a nanocube we first need to convert it into
-a file that is compatible with the nanocube tool called `ncdmp`. We call
+a file that is compatible with the nanocube tool called [`ncdmp`](wiki/ncdmp). We call
 these files "dump" files and they use the extension ".dmp".  A dump
 file has always a text header followed by the end-of-header marker
 (i.e. two line feeds: 0x0a, 0x0a) followed by data records.  When we
