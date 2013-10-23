@@ -111,7 +111,7 @@ dim-tbin=time,checkin_time,2013_1h,2 \
 var-one=count,4 | ncserve
 ```
 
-Note that for this command to work there needs to be a file named
+Note that for this command to work there needs to be a program named
 `nc_q25_c1_u2_u4` in the folder pointed by the environment variable
 `NANOCUBE_BIN`. This folder is where all the specific nanocube
 programs are stored. If such a file doesn't exist one can set the
