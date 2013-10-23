@@ -51,8 +51,11 @@ quadtree. In the `(config parameters)` above is where we can
 declare such binning scheme and k.
 
 So, let's see how to load a nanocube from the .csv file above. We 
-first generate a general .dmp file (not `ncserve` compatible)
-with the [python script](wiki/csv2dmp.py "csv2dmp.py") below.
+first generate a general .dmp file by executing
+
+```python csv2dmp.py```
+
+using the [python script](wiki/csv2dmp.py "csv2dmp.py") below:
 
 ```python
 import time
@@ -99,8 +102,9 @@ output_file.close()
 ```
 
 Now we have a binary .dmp file called [example.dmp](wiki/example.dmp
-"example.dmp").  To start a nanocube with 25-levels quadtree with
-hourly resolution to count the number of checkins we run the command.
+"example.dmp"). Note again that this .dmp file is not `ncserve` compatible. 
+To start a nanocube with 25-levels quadtree with hourly resolution to count 
+the number of checkins we run the command.
 
 ```
 cat example.dmp |                    \
