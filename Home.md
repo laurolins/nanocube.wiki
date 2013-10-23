@@ -17,9 +17,9 @@ to location and time we have a categorical variable indicating which
 device was used to report the check-in. The goal we have in mind is to
 create a nanocube back-end for this dataset that will respond (at
 interactive rates) the queries needed on a front-end that has pannable
-and zoomable map map to visualize a heatmap of counts of reports in
+and zoomable map to visualize a heatmap of counts of reports in
 the different regions and different times. We also want the user to
-filter these count report by device.
+filter these count reports by device.
 
 To load this csv file into a nanocube we first need to convert it into
 a file that is compatible with the nanocube tool called [`ncdmp`](wiki/ncdmp). We call
