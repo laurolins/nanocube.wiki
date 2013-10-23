@@ -232,4 +232,4 @@ So it is the bucket that counts all events from hour 216 of year 2013
 to hour 239 of 2013.
 
 **Nanocube building times are much much faster if the records are
-  sorted in time.** I
+  sorted in time (which we haven't done in this small example).** 
