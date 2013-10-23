@@ -185,5 +185,49 @@ address of the root node in any quadtree `q1` ... `q29` dimension
 (note that it is different from the root of the categorical trees `c1`
 ... `c8`).
 
+If we want only an image of the world on the top-left quadrant of
+the world we can write
+
+```
+http://localhost:29512/query/@pos=qaddr(0,1,1)+8/device=0+0
+```
+
+and here is the result (all these values should sum up to 26)
+
+```
+{ "levels":[ "pos" ], "root":{ "addr":"0", "children":[ { "addr":"240000242000006d", "value":1.000000 }, { "addr":"24000025e0000062", "value":1.000000 }, { "addr":"240000264000007d", "value":1.000000 }, { "addr":"24000028a0000068", "value":1.000000 }, { "addr":"240000260000006d", "value":1.000000 }, { "addr":"2400002560000064", "value":1.000000 }, { "addr":"2400002820000095", "value":1.000000 }, { "addr":"240000276000006e", "value":1.000000 }, { "addr":"24000028a0000059", "value":1.000000 }, { "addr":"24000028e000006d", "value":1.000000 }, { "addr":"240000292000007a", "value":1.000000 }, { "addr":"240000284000007a", "value":1.000000 }, { "addr":"24000023200000a1", "value":1.000000 }, { "addr":"24000026c000005b", "value":1.000000 }, { "addr":"240000284000007d", "value":1.000000 }, { "addr":"24000029a00000ad", "value":1.000000 }, { "addr":"240000282000009a", "value":1.000000 }, { "addr":"2400002a80000080", "value":1.000000 }, { "addr":"24000028e000009f", "value":1.000000 }, { "addr":"2400002620000089", "value":1.000000 }, { "addr":"240000262000005a", "value":1.000000 }, { "addr":"24000025c0000078", "value":1.000000 }, { "addr":"2400002b80000063", "value":1.000000 }, { "addr":"24000021600000a3", "value":1.000000 }, { "addr":"2400002620000059", "value":1.000000 }, { "addr":"2400002320000073", "value":1.000000 } ] } }```
+
+The constraints in time are special. To for a daily timeseries for the
+first 20 days of 2013 we query
+
+```
+http://localhost:29512/query/@time=0:24:20
+```
+
+and the result is 
+
+```
+{ "levels":[ "time" ], "root":{ "addr":"0", "children":[ { "addr":"d8000000f0", "value":0.000000 }, { "addr":"c0000000d8", "value":1.000000 }, { "addr":"a8000000c0", "value":1.000000 }, { "addr":"90000000a8", "value":0.000000 }, { "addr":"7800000090", "value":0.000000 }, { "addr":"6000000078", "value":0.000000 }, { "addr":"4800000060", "value":0.000000 }, { "addr":"3000000048", "value":0.000000 }, { "addr":"1800000030", "value":0.000000 }, { "addr":"18", "value":0.000000 }, { "addr":"f000000108", "value":0.000000 }, { "addr":"10800000120", "value":1.000000 }, { "addr":"12000000138", "value":0.000000 }, { "addr":"13800000150", "value":0.000000 }, { "addr":"15000000168", "value":0.000000 }, { "addr":"16800000180", "value":0.000000 }, { "addr":"18000000198", "value":1.000000 }, { "addr":"198000001b0", "value":0.000000 }, { "addr":"1b0000001c8", "value":0.000000 }, { "addr":"1c8000001e0", "value":0.000000 } ] } }
+```
+
+The 64-bit time addresses are decoded as an interval `[a,b)` intervals
+the first 32 bits is for `b` and the most significal bits are for `a`.
+Here is a code snippet in python for the first bucket that shows up in
+the result with address "d8000000f0" (note these buckets don't come in
+order).
+
+```
+>>> addr = 0xd8000000f0
+>>> b = addr & 0xFFFFFFFF
+>>> a = (addr >> 32) & 0xFFFFFFFF
+>>> a
+216
+>>> b
+240
+```
+
+So it is the bucket that counts all events from hour 216 of year 2013
+to hour 239 of 2013.
+
 **Nanocube building times are much much faster if the records are
   sorted in time.** I
