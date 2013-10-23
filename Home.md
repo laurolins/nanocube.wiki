@@ -45,10 +45,10 @@ cat datafile.dmp | ncdmp (config parameters) | ncserve
 In the `ncdmp` command above is where we commit to the final aspect of
 the nanocube we want to build. For example, latitude and longitude
 floating-point values can be stored into a .dmp file, but are not
-ready to be streamed to a nanocube. We need to define a binning
+ready to be streamed into `ncserve`. We need to define a binning
 structure for space in, for example, the form of a k-levels
 quadtree. In the `(config parameters)` above is where we can
-declare such binning schema and k.
+declare such binning scheme and k.
 
 So, let's see how to load a nanocube from the .csv file. We 
 first generate a general .dmp file (not ncserve compatible)
