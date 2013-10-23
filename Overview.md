@@ -1,5 +1,4 @@
-Note: Nanocubes only works on 64-bit architectures
-==================================================
+**Note: current nanocube server implementation only works on 64-bit architectures**
 
 Suppose we want to create a nanocube for the following [table in csv](wiki/example.csv "example.csv") format:
 
