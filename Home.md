@@ -53,7 +53,9 @@ declare such binning scheme and k.
 So, let's see how to load a nanocube from the .csv file above. We 
 first generate a general .dmp file by executing
 
-```python csv2dmp.py```
+```
+python csv2dmp.py
+```
 
 using the [python script](wiki/csv2dmp.py "csv2dmp.py") below:
 
