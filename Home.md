@@ -98,8 +98,9 @@ input_file.close()
 output_file.close()
 ```
 
-Now we have a binary .dmp file. To start a nanocube with 25-levels quadtree 
-with hourly resolution to count the number of checkins we run the command.
+Now we have a binary .dmp file called [example.dmp](wiki/example.dmp
+"example.dmp").  To start a nanocube with 25-levels quadtree with
+hourly resolution to count the number of checkins we run the command.
 
 ```
 cat example.dmp |                    \
