@@ -192,7 +192,7 @@ address of the root node in any quadtree `q1` ... `q29` dimension
 (note that it is different from the root of the categorical trees `c1`
 ... `c8`).
 
-If we want only an image of the world on the top-left quadrant of
+If we want only an image of the top-left quadrant of
 the world we can write
 
 ```
