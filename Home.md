@@ -1,3 +1,5 @@
+**These notes are for the master branch. Notes for the (legacy, but currently better supported) 1.0 branch are [here](OldAPI)**
+
 **Note: current nanocube server implementation only works on 64-bit architectures**
 
 Suppose we want to create a nanocube for the following [table in csv](wiki/example.csv "example.csv") format:
