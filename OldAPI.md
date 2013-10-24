@@ -30,4 +30,11 @@ Then, to run the server:
 
     $ gzcat brightkite.dmp.gz | src/stree_serve --tbin=2008_1h --levels=25 --rf=100000
 
-When this is done, an HTTP server on port 29512 will open.
+When this is done, an HTTP server on port 29512 will open. In a different shell, then, type the following:
+
+    $ cd nanocube/api/js
+    $ python -m SimpleHTTPServer
+
+This should open an HTTP server on port 8000. Then, fire up Chrome, and visit [http://127.0.0.1:8000/examples/brightkite.html](http://127.0.0.1:8000/examples/brightkite.html).
+
+Other examples from the examples directory will also work, but notice that they will be querying data from nanocubes.net instead of your local machine.
