@@ -8,7 +8,7 @@ You'll need a recent version of boost as well (we run 1.54).
 
 On OS X:
 
-    $ git clone git@github.com:laurolins/nanocube.git
+    $ git clone https://github.com/laurolins/nanocube.git
     $ git checkout 1.0
     $ ./bootstrap
     $ CC=clang CXX=clang++ CXXFLAGS="-std=c++11 -stdlib=libc++" ./configure
@@ -16,7 +16,7 @@ On OS X:
 
 On Linux:
 
-    $ git clone git@github.com:laurolins/nanocube.git
+    $ git clone https://github.com/laurolins/nanocube.git
     $ git checkout 1.0
     $ ./bootstrap
     $ ./configure
@@ -28,7 +28,7 @@ Then, get some example data:
 
 Then, to run the server:
 
-    $ gzcat brightkite.dmp.gz | src/stree_serve --tbin=2008_1h --levels=25 --rf=100000
+    $ gunzip -c brightkite.dmp.gz | src/stree_serve --tbin=2008_1h --levels=25 --rf=100000
 
 When this is done, an HTTP server on port 29512 will open. In a different shell, then, type the following:
 
