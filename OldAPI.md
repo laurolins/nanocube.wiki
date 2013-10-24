@@ -28,6 +28,6 @@ Then, get some example data:
 
 Then, to run the server:
 
-    $ cat brightkite.dmp.gz | src/stree_serve --tbin=2008_1h --levels=25 --rf=100000
+    $ gzcat brightkite.dmp.gz | src/stree_serve --tbin=2008_1h --levels=25 --rf=100000
 
 When this is done, an HTTP server on port 29512 will open.
