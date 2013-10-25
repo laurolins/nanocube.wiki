@@ -1,6 +1,7 @@
 # Asking for help
 
 IRC: #nanocubes channel on irc.freenode.net
+
 mailing list: http://mailman.nanocubes.net/mailman/listinfo/nanocubes-discuss_mailman.nanocubes.net
 
 # Notes
