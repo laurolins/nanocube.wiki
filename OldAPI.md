@@ -43,6 +43,8 @@ Other examples from the examples directory will also work, but notice that they 
 
 We provide a simple [Python script](https://github.com/laurolins/nanocube/blob/1.0/scripts/write_dmp.py) to convert your data to the .dmp format that the nanocube server requires. It is quite inefficient, and serves more to illustrate the format than to use it in production. The format is simple enough that you'll probably want to (as we do) write custom code to efficiently emit .dmp files.
 
+**IMPORTANT** Make sure rows are sorted by time in your .dmp file, otherwise you'll see unpredictable behavior.
+
 ## Configuring the view schema
 
 After you have a working script, you'll need to configure the view schema so that the visualizations built using the Javascript API match the data schema. There are a variety of examples in [`view_schemata.js`](https://github.com/laurolins/nanocube/blob/1.0/api/js/examples/view_schemata.js).
