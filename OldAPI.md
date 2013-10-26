@@ -56,7 +56,7 @@ Each view schema is a JSON object (well, almost, aside from a single fields). It
 * `max_zoom`: This should match the `levels` parameter you passed to stree_serve (FIXME: naming consistency)
 * `parent_div`: the id of the div under which to append the non-geographical plots
 * `views`: A list of JSON objects specifying each view. Each view is a JSON object with, at least, the `type` field. The following types are valid:
-** `count`: A div showing the total count of selected events
-** `histogram`: A div showing a histogram of a particular categorical field. `height` specifies the height of the div in pixels, and `field` selects the categorical `field`, with `name` being the field name and `values` being the values which the user can see and select. Optionally, `title` specifies the title (which by default is `name`)
-** `time_series`: A div showing a timeseries of the selected events. `height` specifies the height of the div in pixels.
-** `binned_scatterplot`: A two-dimensional histogram, with `field_x` and `field_y` specified in the same way as a `histogram`
+ * `count`: A div showing the total count of selected events
+ * `histogram`: A div showing a histogram of a particular categorical field. `height` specifies the height of the div in pixels, and `field` selects the categorical `field`, with `name` being the field name and `values` being the values which the user can see and select. Optionally, `title` specifies the title (which by default is `name`)
+ * `time_series`: A div showing a timeseries of the selected events. `height` specifies the height of the div in pixels.
+ * `binned_scatterplot`: A two-dimensional histogram, with `field_x` and `field_y` specified in the same way as a `histogram`
