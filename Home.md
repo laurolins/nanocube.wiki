@@ -1,12 +1,6 @@
-# Asking for help
+# Further Details on Nanocubes
 
-IRC: #nanocubes channel on irc.freenode.net
-
-mailing list: http://mailman.nanocubes.net/mailman/listinfo/nanocubes-discuss_mailman.nanocubes.net
-
-# Notes
-
-**These notes are for the master branch. Notes for the (legacy, but currently better supported) 1.0 branch are [here](wiki/OldAPI "OldAPI")**
+**These notes are for versions >=2.0**
 
 **Note: current nanocube server implementation only works on 64-bit architectures**
 
