@@ -36,3 +36,27 @@ where:
     (required)  Distribution rule file
 
 After the distribute process is started and all the dataset is distributed through all the nanocube children, the nanocube can be queries in the same fashion as a single nanocube process.
+
+We can use the crime50k dataset as an example of how to run ncdistribute with two nanocubes on the local machine. First, we run two daemon processes:
+
+    ./nanocube daemon 29512
+    ./nanocube daemon 29513
+
+We then create a distribution rule file (dist.txt), with each line containing the address (localhost in this example), port (29512 and 29513) of the nanocubes, and percentage:
+
+    localhost:29512 0.1
+    localhost:29513 0.9
+
+Once we run nanocube distribute, it will distribute the crime50k dataset between the hosts, according to the distribution rule file, and handle the queries. To run nanocube distribute:
+
+    ./nanocube distribute -q 5000 -h dist.txt < ../scripts/crime50k.nano
+
+We can issue queries to the nanocubes distribute process:
+    
+    http://localhost:5000/query
+
+The reply:
+
+    { "levels":[  ], "root":{ "addr":"0", "value":49186.000000 } }
+
+This means that, even thought the dataset is distributed among the two nanocubes, the master process handled the merge successfully.
