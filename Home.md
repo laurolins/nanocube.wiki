@@ -4,6 +4,7 @@
 
 **Note: current nanocube server implementation only works on 64-bit architectures**
 
+## Load data from comma-separated value (csv) files
 Suppose we want to create a nanocube for the following [table in csv](wiki/example.csv "example.csv") format:
 
 <pre>
@@ -36,7 +37,7 @@ For streaming data, rather than reading from files, the script takes the `-` par
       StreamingData | python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...
 
 
-# Web client configuration
+##  Web client configuration
 
 The `csv2Nanocube.py` script will attempt to generate a configuration file `config.json` for the javascript web client.  If you move the Nanocubes server away from the localhost and port 29512, please modify `url` attribute of the configuration to reflect the changes.  The web client will load `config.json` by default, however the configuration file can also be passed as a &#35 label.  For example `http://localhost:29512/#dataset` will load the configuration from `http://localhost:29512/dataset.json`
 
@@ -48,6 +49,7 @@ file has always a text header followed by the end-of-header marker
 (i.e. two line feeds: 0x0a, 0x0a) followed by data records.  When we
 have a nanocube ready .dmp file this is how we start a nanocube:
 
+# The Nanocube dmp Format
 <pre>
 cat datafile.dmp | ncserve
 </pre>
