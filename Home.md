@@ -27,13 +27,13 @@ filter these count reports by device.
 
 To load this csv file into a nanocube you can use the `csv2Nanocube.py` script.
 
-`python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...`
+       python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...
 
 The csv2Nanocube.py attempts to parse the csv file by reading the first 10000 lines of the csv file.  The script summarizes categorical variables and infer date formats, then convert the data into a binary format that is readable by the nanocube server.
 
 For streaming data, rather than reading from files, the script takes the `-` parameter to read from `stdin`.  Therefore you can pipe the output of a program to nanocubes.  For example:
 
-`cat *.csv  | python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...`
+      cat *.csv  | python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...
 
 <!--
 To load this csv file into a nanocube we first need to convert it into
