@@ -7,11 +7,11 @@
 Suppose we want to create a nanocube for the following [table in csv](wiki/example.csv "example.csv") format:
 
 <pre>
-latitude,longitude,time,device
-44.00124456,-73.74023438,2013-02-21T12:49,android
-42.0090331,-74.79492188,2013-04-11T13:58,iphone
-45.68366959,-94.04296875,2013-02-28T17:33,iphone
-37.97076194,-85.69335938,2013-04-17T05:04,android
+latitude,longitude,time,device,make
+44.00124456,-73.74023438,2013-02-21T12:49,android,Samsung
+42.0090331,-74.79492188,2013-04-11T13:58,iphone,Apple
+45.68366959,-94.04296875,2013-02-28T17:33,iphone,Apple
+37.97076194,-85.69335938,2013-04-17T05:04,android,LG
 ...
 </pre>
 
@@ -25,6 +25,17 @@ and zoomable map to visualize a heatmap of counts of reports in
 the different regions and different times. We also want the user to
 filter these count reports by device.
 
+To load this csv file into a nanocube you can use the `csv2Nanocube.py` script.
+
+`python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...`
+
+The csv2Nanocube.py attempts to parse the csv file by reading the first 10000 lines of the csv file.  The script summarizes categorical variables and infer date formats, then convert the data into a binary format that is readable by the nanocube server.
+
+For streaming data, rather than reading from files, the script takes the `-` parameter to read from `stdin`.  Therefore you can pipe the output of a program to nanocubes.  For example:
+
+`cat *.csv  | python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...`
+
+<!--
 To load this csv file into a nanocube we first need to convert it into
 a file that is compatible with the nanocube tool called [`ncdmp`](wiki/ncdmp). We call
 these files "dump" files and they use the extension ".dmp".  A dump
@@ -106,6 +117,9 @@ while True:
 input_file.close()
 output_file.close()
 ```
+-->
+
+
 
 Now we have a binary .dmp file called [example.dmp](wiki/example.dmp
 "example.dmp"). Note again that this .dmp file is not `ncserve` compatible. 
