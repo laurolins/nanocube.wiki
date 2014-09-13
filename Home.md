@@ -49,7 +49,6 @@ file has always a text header followed by the end-of-header marker
 (i.e. two line feeds: 0x0a, 0x0a) followed by data records.  When we
 have a nanocube ready .dmp file this is how we start a nanocube:
 
-# The Nanocube dmp Format
 <pre>
 cat datafile.dmp | ncserve
 </pre>
@@ -126,7 +125,7 @@ output_file.close()
 ```
 -->
 
-
+# The Nanocube dmp binary format
 
 Now we have a binary .dmp file called [example.dmp](wiki/example.dmp
 "example.dmp"). Note again that this .dmp file is not `ncserve` compatible. 
