@@ -75,8 +75,8 @@ first generate a general .dmp file by executing
 
 using the [python script](wiki/csv2dmp.py "csv2dmp.py") below:
 
-<pre>
-python
+```
+#!/usr/bin/python
 import time
 import struct
 
@@ -118,7 +118,7 @@ while True:
 
 input_file.close()
 output_file.close()
-</pre>
+```
 
 Now we have a binary .dmp file called [example.dmp](wiki/example.dmp
 "example.dmp"). Note again that this .dmp file is not `ncserve` compatible. 
