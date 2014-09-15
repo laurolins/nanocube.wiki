@@ -28,20 +28,21 @@ filter these count reports by device.
 
 To load this csv file into a nanocube you can use the `csv2Nanocube.py` script.
 
-       python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...
+       $python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...
 
 The `csv2Nanocube.py` script attempts to parse the csv file by reading the first 10000 lines of the csv file.  The script summarizes categorical variables and infer date formats, then convert the data into a binary format that is readable by the nanocube server.
 
 For streaming data, rather than reading from files, the script takes the `-` parameter to read from `stdin`.  Therefore you can pipe the csv style output of a program to nanocubes.  For example:
 
-      StreamingData | python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...
+      $StreamingDataProgram | python csv2Nanocube.py --latcol=latitude --loncol=longitude --timecol=time --catcol=device,make example.csv | ncserve ...
 
 
 ##  Web client configuration
 
 The `csv2Nanocube.py` script will attempt to generate a configuration file `config.json` for the javascript web client.  If you move the Nanocubes server away from the localhost and port 29512, please modify `url` attribute of the configuration to reflect the changes.  The web client will load `config.json` by default, however the configuration file can also be passed as a &#35 label.  For example `http://localhost:29512/#dataset` will load the configuration from `http://localhost:29512/dataset.json`
 
-<!--
+# Load CSV files by ncdmp (Advance method)
+
 To load this csv file into a nanocube we first need to convert it into
 a file that is compatible with the nanocube tool called [`ncdmp`](wiki/ncdmp). We call
 these files "dump" files and they use the extension ".dmp".  A dump
@@ -49,9 +50,7 @@ file has always a text header followed by the end-of-header marker
 (i.e. two line feeds: 0x0a, 0x0a) followed by data records.  When we
 have a nanocube ready .dmp file this is how we start a nanocube:
 
-<pre>
-cat datafile.dmp | ncserve
-</pre>
+        $cat datafile.dmp | ncserve
 
 Unfortunately not all .dmp files are ready to be streamed into a
 nanocube. Only a subset of the possible .dmp files are compatible with
@@ -59,9 +58,7 @@ the nanocube startup program `ncserve`. The tool `ncdmp` is used to filter a gen
 into one that is compatible with `ncserve`. So the more common
 way of starting a nanocube takes the general form of:
 
-<pre>
-cat datafile.dmp | ncdmp (config parameters) | ncserve
-</pre>
+        $cat datafile.dmp | ncdmp (config parameters) | ncserve
 
 In the `ncdmp` command above is where we commit to the final aspect of
 the nanocube we want to build. For example, latitude and longitude
@@ -74,13 +71,12 @@ declare such binning scheme and k.
 So, let's see how to load a nanocube from the .csv file above. We 
 first generate a general .dmp file by executing
 
-```
-python csv2dmp.py
-```
+        $python csv2dmp.py
 
 using the [python script](wiki/csv2dmp.py "csv2dmp.py") below:
 
-```python
+<pre>
+python
 import time
 import struct
 
@@ -122,24 +118,21 @@ while True:
 
 input_file.close()
 output_file.close()
-```
--->
-
-# The Nanocube dmp binary format
+</pre>
 
 Now we have a binary .dmp file called [example.dmp](wiki/example.dmp
 "example.dmp"). Note again that this .dmp file is not `ncserve` compatible. 
 To start a nanocube with 25-levels quadtree with hourly resolution to count 
 the number of checkins we run the command.
 
-```
-cat example.dmp |                    \
-ncdmp --encoding=b                   \
-dim-dmq=pos,latitude,longitude,25    \
-dim-cat=device,checkin_device        \
-dim-tbin=time,checkin_time,2013_1h,2 \
-var-one=count,4 | ncserve
-```
+<pre>
+$cat example.dmp |                    \
+ ncdmp --encoding=b                   \
+ dim-dmq=pos,latitude,longitude,25    \
+ dim-cat=device,checkin_device        \
+ dim-tbin=time,checkin_time,2013_1h,2 \
+ var-one=count,4 | ncserve
+</pre>
 
 Note that for this command to work there needs to be a program named
 `nc_q25_c1_u2_u4` in the folder pointed by the environment variable
@@ -147,10 +140,10 @@ Note that for this command to work there needs to be a program named
 programs are stored. If such a file doesn't exist one can set the
 environment variable and run the script `ncbuild`
 
-```
+<pre>
 export NANOCUBE_BIN=$HOME/local/bin
 ncbuild q25 c1 u2 u4
-```
+</pre>
 
 Once the nanocube start to get new data it also starts listening to
 some port which should be reported on the console. Through that
