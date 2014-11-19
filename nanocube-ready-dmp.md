@@ -64,7 +64,7 @@ that is not build by default by the standard nanocubes
 distribution. See section below on compiling a non-standard nanocube
 binary.
 
-Here is the nanocube file [python script](floorplan-nanocube-ready.dmp "floorplan-nanocube-ready.dmp"):
+Here is the nanocube `.dmp` file for this example [floorplan-nanocube-ready.dmp](floorplan-nanocube-ready.dmp "floorplan-nanocube-ready.dmp"):
 
 ## Querying the floorplan example
 
