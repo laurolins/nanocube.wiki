@@ -108,7 +108,7 @@ With the nanocube above running, here are some queries we can run:
 Here is a python script to generate a nanocube ready `.dmp` file for
 the floorplan example [python script](floorplan.py "floorplan.py"):
 
-```
+```python
 import sys
 import struct
 
