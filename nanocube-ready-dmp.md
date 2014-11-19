@@ -27,7 +27,7 @@ feed into the nanocube is the following:
     12,4           programmer   1         5
     13,4           designer     1         6
 
-A nanocube ready dmp file for this table is the following
+A nanocube ready `.dmp` file for this table is the following
 
     name: designer
     field: location nc_dim_quadtree_4
