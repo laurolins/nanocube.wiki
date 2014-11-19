@@ -3,7 +3,7 @@
 Suppose you have some application that has nothing to do with
 geographical maps, latitudes, and longitudes, but you still have
 data with spatial dimensions (e.g. floor plan of a building), categorical
-dimensions and a temporal dimension and want to use nanocubes to store
+dimensions and a temporal dimension. You can also use nanocubes to store
 and query your data. The way to do that is to learn how to generate
 `.dmp` files that are nanocube-ready, instead of using the binning
 tools that come with the nanocube distribution (i.e. old `ncdmp`,
