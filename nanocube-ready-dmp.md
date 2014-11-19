@@ -84,7 +84,7 @@ With the nanocube above running, here are some queries we can run:
 
     # total number of employees in the bottom-left quadrant
     http://localhost:29512/count.r("location",[0])
-    { "layers":[ "anchor:job" ], "root":{ "children":[ { "path":[0], "val":14 }, { "path":[1], "val":11 }, { "path":[2], "val":11 } ] } }
+    { "layers":[  ], "root":{ "val":11 } }
 
     # total number of employees per quadrant
     http://localhost:29512/count.a("location",dive([],1))
