@@ -12,7 +12,7 @@ domains and feed it's data into nanocube the way to do it is to model
 it as a square grid with 2^n x 2^n cells and use a quadtree dimension
 to store it. Here is an example
 
-![image](wiki/floorplan.png?raw=true)
+![image](floorplan.png?raw=true)
 
 In this example let's assume the employee map in our floorplan (designers,
 programmers and managers) is for time instant 1. So the data we want to
