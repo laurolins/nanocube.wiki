@@ -60,7 +60,7 @@ directly into a nanocube process.
     cat floorplan-nanocube-ready.dmp | nanocube-leaf -q 29512
 
 **importante**: you need a specific binary to make this example work
-that is not build by default by the standard nanocubes
+that is not built by default by the standard nanocube
 distribution. See section below on compiling a non-standard nanocube
 binary.
 
