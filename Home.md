@@ -75,7 +75,7 @@ first generate a general .dmp file by executing
 
 using the [python script](wiki/csv2dmp.py "csv2dmp.py") below:
 
-```
+```python
 #!/usr/bin/python
 import time
 import struct
