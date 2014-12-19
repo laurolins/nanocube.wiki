@@ -41,7 +41,7 @@ For streaming data, rather than reading from files, the script takes the `-` par
 
 The `csv2Nanocube.py` script will attempt to generate a configuration file `config.json` for the javascript web client.  If you move the Nanocubes server away from the localhost and port 29512, please modify `url` attribute of the configuration to reflect the changes.  The web client will load `config.json` by default, however the configuration file can also be passed as a &#35 label.  For example `http://localhost:29512/#dataset` will load the configuration from `http://localhost:29512/dataset.json`
 
-# Load CSV files by ncdmp (Advance method)
+# Load CSV files by ncdmp (Advanced method)
 
 To load this csv file into a nanocube we first need to convert it into
 a file that is compatible with the nanocube tool called [`ncdmp`](wiki/ncdmp). We call
