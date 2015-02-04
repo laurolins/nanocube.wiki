@@ -1,5 +1,9 @@
 # Further Details on Nanocubes
 
+## Example of the internals of one-spatial, two-categorical dimension nanocube
+
+Here is a link: [example-two-categorical-dimension](wiki/example-two-categorical-dimensions "example-two-categorical-dimensions").
+
 **These notes are for versions >=2.0**
 
 **Note: current nanocube server implementation only works on 64-bit architectures**
