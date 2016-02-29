@@ -43,7 +43,7 @@ For streaming data, rather than reading from files, the script takes the `-` par
 
 ##  Web client configuration
 
-$ncwebviewer-config -s url
+      $ncwebviewer-config -s url -o config.json
 
 The `ncwebviewer-config` script will attempt to generate a configuration file `config.json` for the javascript web client.  If you move the Nanocubes server away from the localhost and port 29512, please modify `url` attribute of the configuration to reflect the changes.  The web client will load `config.json` by default, however the configuration file can also be passed as a &#35 label.  For example `http://localhost:29512/#dataset` will load the configuration from `http://localhost:29512/dataset.json`
 
